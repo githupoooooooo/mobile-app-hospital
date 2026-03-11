@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Amal Hospital | Full Clinic Access</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root { --primary-blue: #007bff; --emergency-red: #ff4757; --bg-light: #f8faff; }
+        body { font-family: 'Poppins', sans-serif; background-color: #d1d8e0; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        
+        .app-container { 
+            width: 100%; max-width: 414px; height: 850px; 
+            background: var(--bg-light); position: relative; 
+            overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.3); 
+            border-radius: 40px; border: 10px solid #333; 
+        }
+
+        .view { display: none; height: 100%; overflow-y: auto; padding: 25px; padding-bottom: 100px; }
+        .view.active { display: block; }
+
+        .btn-custom { border-radius: 15px; padding: 12px; font-weight: 600; transition: 0.3s; }
+        .btn-emergency { 
+            background: var(--emergency-red); color: white; 
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.4); 
+        }
+
+        .clinic-box { 
+            background: white; border-radius: 18px; padding: 12px; 
+            text-align: center; cursor: pointer; border: 1px solid transparent; 
+            transition: 0.2s; height: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .clinic-box i { font-size: 1.5rem; margin-bottom: 5px; }
+        .clinic-box small { font-weight: 600; font-size: 0.75rem; }
+        .clinic-box:hover { border-color: var(--primary-blue); transform: translateY(-3px); }
+
+        .dr-card { 
+            background: white; border-radius: 15px; padding: 12px; 
+            margin-bottom: 12px; display: flex; align-items: center; 
+            justify-content: space-between; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+        }
+        .dr-card img { border-radius: 50%; margin-right: 12px; border: 2px solid #eee; }
+
+        .nav-buttons { display: flex; gap: 10px; margin-top: 20px; }
+
+        .bottom-nav { 
+            position: absolute; bottom: 0; width: 100%; 
+            background: white; display: flex; justify-content: space-around; 
+            padding: 15px 0; border-top: 1px solid #eee; border-radius: 0 0 32px 32px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <div id="view-login" class="view active animate__animated animate__fadeIn">
+        <div class="text-center mt-5">
+            <i class="fa-solid fa-house-chimney-medical fa-4x text-primary mb-3"></i>
+            <h2 class="fw-bold">Al-Amal Hospital</h2>
+            <p class="text-muted">Smart Healthcare in Egypt</p>
+        </div>
+        <div class="mt-5">
+            <input type="email" class="form-control rounded-pill p-3 mb-3" placeholder="Email">
+            <input type="password" class="form-control rounded-pill p-3 mb-4" placeholder="Password">
+            
+            <button class="btn btn-primary w-100 btn-custom mb-3" onclick="showPage('page-clinics')">Login</button>
+            
+            <button class="btn btn-emergency w-100 btn-custom animate__animated animate__pulse animate__infinite" onclick="showPage('page-clinics')">
+                <i class="fa-solid fa-truck-medical me-2"></i> EMERGENCY ACCESS
+            </button>
+            
+            <div class="text-center mt-4">
+                <small class="text-muted" onclick="showPage('page-clinics')" style="cursor:pointer">Continue as Guest <i class="fa-solid fa-arrow-right ms-1"></i></small>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-clinics" class="view animate__animated">
+        <h5 class="fw-bold mb-3">Departments</h5>
+        <div class="row g-2 mb-4">
+            <div class="col-4" onclick="loadDoctors('Cardiology')"><div class="clinic-box"><i class="fa-solid fa-heart-pulse text-danger"></i><br><small>Heart</small></div></div>
+            <div class="col-4" onclick="loadDoctors('Pediatrics')"><div class="clinic-box"><i class="fa-solid fa-baby text-info"></i><br><small>Kids</small></div></div>
+            <div class="col-4" onclick="loadDoctors('Dental')"><div class="clinic-box"><i class="fa-solid fa-tooth text-warning"></i><br><small>Dental</small></div></div>
+            <div class="col-4" onclick="loadDoctors('Orthopedics')"><div class="clinic-box"><i class="fa-solid fa-bone text-secondary"></i><br><small>Bones</small></div></div>
+            <div class="col-4" onclick="loadDoctors('Neurology')"><div class="clinic-box"><i class="fa-solid fa-brain text-primary"></i><br><small>Neuro</small></div></div>
+            <div class="col-4" onclick="loadDoctors('Dermatology')"><div class="clinic-box"><i class="fa-solid fa-hand-dots text-success"></i><br><small>Skin</small></div></div>
+            <div class="col-4" onclick="loadDoctors('Ophthalmology')"><div class="clinic-box"><i class="fa-solid fa-eye text-dark"></i><br><small>Eyes</small></div></div>
+            <div class="col-4" onclick="loadDoctors('General')"><div class="clinic-box"><i class="fa-solid fa-stethoscope text-muted"></i><br><small>General</small></div></div>
+        </div>
+
+        <h5 class="fw-bold mt-4 mb-3" id="clinic-title">Available Doctors</h5>
+        <div id="doctor-list"></div>
+
+        <div class="nav-buttons">
+            <button class="btn btn-outline-secondary w-100 btn-custom" onclick="showPage('view-login')"><i class="fa-solid fa-arrow-left me-2"></i>Back to Login</button>
+        </div>
+    </div>
+
+    <div id="page-ticket" class="view animate__animated">
+        <h4 class="fw-bold mb-4">Confirmation</h4>
+
+        <div id="ticket-capture" class="card border-0 shadow-sm overflow-hidden" style="border-radius: 25px;">
+            <div class="bg-primary p-4 text-white text-center">
+                <h2 class="fw-bold mb-0" id="ticket-number">#0000</h2>
+                <small>Appointment Confirmed</small>
+            </div>
+            <div class="p-4 bg-white text-center">
+                <small class="text-muted d-block">DOCTOR</small>
+                <span class="fw-bold fs-5" id="final-dr-name">Dr. Name</span>
+                <hr>
+                <div class="bg-light p-4 rounded-4">
+                    <i class="fa-solid fa-qrcode fa-5x text-dark"></i>
+                    <p class="small mt-2 mb-0">Scan at Hospital Entrance</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-success w-100 btn-custom mt-4" onclick="downloadTicket()">
+            <i class="fa-solid fa-file-arrow-down me-2"></i> Download Ticket (Image)
+        </button>
+
+        <div class="nav-buttons">
+            <button class="btn btn-outline-primary w-100 btn-custom" onclick="showPage('page-clinics')">Book Another Appointment</button>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item text-primary"><i class="fa-solid fa-house"></i></div>
+        <div class="nav-item text-muted"><i class="fa-solid fa-calendar-days"></i></div>
+        <div class="nav-item text-muted"><i class="fa-solid fa-user"></i></div>
+    </div>
+
+</div>
+
+<script>
+// القائمة الكاملة للعيادات والدكاترة
+const doctorsData = {
+    'Cardiology': ['Dr. Magdy Yacoub', 'Dr. Ahmed El-Guindy', 'Dr. Hazem Mansour'],
+    'Pediatrics': ['Dr. Fatma Mansour', 'Dr. Rania Khaled', 'Dr. Nour El-Din'],
+    'Dental': ['Dr. Sara Adel', 'Dr. Mohamed Salah', 'Dr. Bassem Samir'],
+    'Orthopedics': ['Dr. Hazem Emam', 'Dr. Mahmoud Fathy', 'Dr. Tamer El-Sayed'],
+    'Neurology': ['Dr. Osama El-Baz', 'Dr. Adel Emam', 'Dr. Ibrahim Khalil'],
+    'Dermatology': ['Dr. Hanan El-Kholy', 'Dr. Mai Ezz', 'Dr. Ahmed Tarek'],
+    'Ophthalmology': ['Dr. Taha Hussein', 'Dr. Naguib Mahfouz', 'Dr. Yusuf Idris'],
+    'General': ['Dr. Hany Azer', 'Dr. Khaled Said', 'Dr. Sherif Mounir']
+};
+
+function showPage(pageId) {
+    document.querySelectorAll('.view').forEach(v => {
+        v.classList.remove('active', 'animate__slideInRight');
+    });
+    const nextView = document.getElementById(pageId);
+    nextView.classList.add('active', 'animate__slideInRight');
+}
+
+function loadDoctors(clinic) {
+    document.getElementById('clinic-title').innerText = clinic + " Specialists";
+    const list = document.getElementById('doctor-list');
+    list.innerHTML = '';
+    
+    doctorsData[clinic].forEach(name => {
+        list.innerHTML += `
+        <div class="dr-card animate__animated animate__fadeInUp">
+            <div class="d-flex align-items-center">
+                <img src="https://i.pravatar.cc/150?u=${name}" width="45" height="45">
+                <h6 class="mb-0 fw-bold">${name}</h6>
+            </div>
+            <button class="btn btn-sm btn-primary rounded-pill px-3" onclick="bookDoctor('${name}')">Book</button>
+        </div>`;
+    });
+}
+
+function bookDoctor(name) {
+    document.getElementById('final-dr-name').innerText = name;
+    document.getElementById('ticket-number').innerText = "#" + Math.floor(1000 + Math.random() * 9000);
+    showPage('page-ticket');
+}
+
+function downloadTicket() {
+    const ticketArea = document.getElementById('ticket-capture');
+    html2canvas(ticketArea).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'Hospital-Ticket.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+
+loadDoctors('Cardiology');
+</script>
+
+</body>
+</html>
